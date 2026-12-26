@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>yoink</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header panel-frame">
+        <div class="brand">
+          <img src="icons/icon-32.png" alt="yoink" class="brand-icon" width="22" height="22" />
+          <div class="brand-text">
+            <h1>yoink</h1>
+            <span class="subtitle" id="status-detail">Connecting...</span>
+          </div>
+        </div>
+        <span class="status-badge" id="status-badge" data-state="checking">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-label">SYNC</span>
+        </span>
+      </header>
+
+      <section class="panel" aria-labelledby="mode-heading">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span class="hatch-bar" aria-hidden="true"></span>
+            <h2 id="mode-heading">Mode</h2>
+          </div>
+          <span class="mono-meta" id="agent-stats"></span>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="Interception mode">
+          <button type="button" class="seg-btn" data-mode="always" role="radio" aria-checked="false">Always</button>
+          <button type="button" class="seg-btn" data-mode="ask" role="radio" aria-checked="false">Ask</button>
+          <button type="button" class="seg-btn" data-mode="browser" role="radio" aria-checked="false">Browser</button>
+          <button type="button" class="seg-btn" data-mode="paused" role="radio" aria-checked="false">Paused</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="pending-section" aria-labelledby="pending-heading">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span class="hatch-bar" aria-hidden="true"></span>
+            <h2 id="pending-heading">Pending</h2>
+          </div>
+          <span class="count-pill" id="pending-count">0</span>
+        </div>
+        <div id="pending-list" class="stack"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="add-heading">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span class="hatch-bar" aria-hidden="true"></span>
+            <h2 id="add-heading">Quick Add</h2>
+          </div>
+        </div>
+        <form id="quick-add-form" class="url-form" novalidate>
+          <input
+            type="url"
+            id="quick-url-input"
+            placeholder="https://..."
+            aria-label="Download URL"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <button type="submit" class="btn btn-primary" id="quick-add-btn">Add</button>
+        </form>
+        <p class="feedback hidden" id="quick-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="recent-heading">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span class="hatch-bar" aria-hidden="true"></span>
+            <h2 id="recent-heading">Recent</h2>
+          </div>
+          <button type="button" class="link-btn hidden" id="clear-recent-btn">Clear</button>
+        </div>
+        <div id="recent-list" class="recent-list">
+          <p class="empty-state">NONE</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button type="button" class="btn btn-primary flex-1" id="open-dashboard-btn">Dashboard</button>
+        <button type="button" class="btn btn-ghost" id="refresh-btn">Refresh</button>
+        <button type="button" class="btn btn-ghost" id="options-btn">Settings</button>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

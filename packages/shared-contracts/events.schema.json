@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yoink.local/schemas/events.json",
+  "title": "Yoink WebSocket Events v1",
+  "description": "Server-to-client and client-to-server WebSocket event payloads for /api/v1/events",
+  "oneOf": [
+    {
+      "title": "ClientAuthMessage",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "token"],
+      "properties": {
+        "type": { "const": "auth" },
+        "token": { "type": "string", "minLength": 16, "maxLength": 512 }
+      }
+    },
+    {
+      "title": "ClientPingMessage",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "ping" }
+      }
+    },
+    {
+      "title": "ServerEventEnvelope",
+      "type": "object",
+      "required": ["type", "timestamp", "data"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "auth_ok",
+            "pong",
+            "snapshot",
+            "download.created",
+            "download.updated",
+            "download.progress_batch",
+            "download.completed",
+            "download.failed",
+            "download.removed",
+            "queue.updated",
+            "settings.updated",
+            "browser.status"
+          ]
+        },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "data": { "type": "object" }
+      }
+    }
+  ]
+}

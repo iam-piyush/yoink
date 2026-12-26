@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>yoink · Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header panel-frame">
+        <div class="brand">
+          <img src="icons/icon-48.png" alt="yoink" width="28" height="28" class="brand-icon" />
+          <div>
+            <h1>yoink</h1>
+            <p class="subtitle">MV3 · v<span id="ext-version">0.1.0</span></p>
+          </div>
+        </div>
+        <span class="status-badge" id="status-badge" data-state="checking">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-label">SYNC</span>
+        </span>
+      </header>
+
+      <section class="panel" aria-labelledby="mode-title">
+        <div class="eyebrow">
+          <span class="hatch-bar" aria-hidden="true"></span>
+          <h2 id="mode-title">Interception Mode</h2>
+        </div>
+        <div class="mode-grid" role="radiogroup" aria-label="Interception mode">
+          <label class="mode-card">
+            <input type="radio" name="mode" value="always" />
+            <div>
+              <strong>Always Intercept</strong>
+              <span>always</span>
+            </div>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="mode" value="ask" />
+            <div>
+              <strong>Ask Every Time</strong>
+              <span>ask</span>
+            </div>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="mode" value="browser" />
+            <div>
+              <strong>Browser Default</strong>
+              <span>browser</span>
+            </div>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="mode" value="paused" />
+            <div>
+              <strong>Paused</strong>
+              <span>paused</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="filter-title">
+        <div class="eyebrow">
+          <span class="hatch-bar" aria-hidden="true"></span>
+          <h2 id="filter-title">Filtering</h2>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="min-size-kb">Min Size (KB)</label>
+            <input type="number" id="min-size-kb" min="0" max="10485760" step="1" />
+            <div class="preset-row">
+              <button type="button" class="chip" data-size-kb="0">0</button>
+              <button type="button" class="chip" data-size-kb="100">100K</button>
+              <button type="button" class="chip" data-size-kb="1024">1M</button>
+              <button type="button" class="chip" data-size-kb="10240">10M</button>
+              <button type="button" class="chip" data-size-kb="51200">50M</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="timeout-seconds">Ask Timeout (s)</label>
+            <input type="number" id="timeout-seconds" min="5" max="300" step="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Categories</span>
+          <div class="category-grid" id="category-grid"></div>
+        </div>
+
+        <div class="field">
+          <label for="excluded-domains">Excluded Domains</label>
+          <textarea
+            id="excluded-domains"
+            rows="3"
+            placeholder="example.com"
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="privacy-title">
+        <div class="eyebrow">
+          <span class="hatch-bar" aria-hidden="true"></span>
+          <h2 id="privacy-title">Headers &amp; Privacy</h2>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <strong>Passive header correlation</strong>
+            <p class="field-help" id="passive-perm-status">NOT GRANTED</p>
+          </div>
+          <label class="switch" aria-label="Enable passive header metadata correlation">
+            <input type="checkbox" id="passive-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <p class="privacy-line">No cookies, auth headers, or telemetry leave this device.</p>
+      </section>
+
+      <section class="panel" id="setup-section" aria-labelledby="setup-title">
+        <div class="eyebrow">
+          <span class="hatch-bar" aria-hidden="true"></span>
+          <h2 id="setup-title">Native Host &amp; Diagnostics</h2>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ext-id">Extension ID</label>
+            <div class="copy-row">
+              <input type="text" id="ext-id" readonly spellcheck="false" />
+              <button type="button" class="btn btn-secondary" id="copy-id-btn">Copy</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dashboard-url">Dashboard URL</label>
+            <input
+              type="url"
+              id="dashboard-url"
+              placeholder="http://127.0.0.1:3000"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+
+        <div class="diag-bar">
+          <button type="button" class="btn btn-primary" id="save-btn">Save</button>
+          <button type="button" class="btn btn-secondary" id="ping-btn">Ping Host</button>
+          <span class="save-status" id="save-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <pre class="diag-output hidden" id="diag-output"></pre>
+
+        <div class="install-list" id="install-commands"></div>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+# Optional containerized setup for the Next.js dashboard and local-agent testing.
+# NOTE: On desktop OSes, run the Python backend natively on the host so downloads
+# write directly to your local folder and Chrome Native Messaging can launch the host.
+services:
+  backend:
+    image: python:3.12-slim
+    working_dir: /app/apps/backend
+    command: >
+      sh -c "pip install --no-cache-dir -e . &&
+      yoink serve --host 0.0.0.0 --port 47620 --unsafe-bind-container"
+    ports:
+      - "127.0.0.1:47620:47620"
+    volumes:
+      - .:/app
+      - yoink_data:/root/.yoink
+      - ./downloads:/downloads
+    environment:
+      - YOINK_DATA_DIR=/root/.yoink
+      - YOINK_DOWNLOAD_DIR=/downloads
+      - YOINK_ALLOW_PRIVATE_NETWORK=false
+    profiles: ["container"]
+
+  web:
+    image: node:22-alpine
+    working_dir: /app/apps/web
+    command: sh -c "npm install && npm run dev -- -H 0.0.0.0 -p 3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - .:/app
+    environment:
+      - NEXT_PUBLIC_YOINK_API_URL=http://127.0.0.1:47620
+      - NEXT_PUBLIC_YOINK_WS_URL=ws://127.0.0.1:47620/api/v1/events
+      - YOINK_AUTO_PAIR=false
+    profiles: ["container"]
+
+volumes:
+  yoink_data:

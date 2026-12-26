@@ -1,0 +1,19 @@
+{
+  "name": "@yoink/extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yoink Chrome/Chromium Manifest V3 Browser Extension",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node build.mjs --test && node --test dist-tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="yoink logo">
+  <rect x="4" y="4" width="120" height="120" rx="16" fill="#F2F2F2" stroke="#27272A" stroke-width="4" />
+  <!-- File packet being yoinked -->
+  <rect x="52" y="24" width="24" height="24" fill="#09090B" />
+  <!-- Sharp downward snatch chevron -->
+  <path
+    d="M27 50 L64 87 L101 50 L89 38 L64 63 L39 38 Z"
+    fill="#09090B"
+  />
+  <!-- Crisp catch bar -->
+  <rect x="27" y="96" width="74" height="12" fill="#09090B" />
+</svg>

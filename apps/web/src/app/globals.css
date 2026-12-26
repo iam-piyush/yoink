@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Yoink Token System — Monochrome Technical Console
+ * Matte neutral charcoal (dark) | Gallery stone gray (light)
+ * Hairline borders, zero color soup, recessed solid inputs, zero double focus rings.
+ */
+:root {
+  --canvas: #f5f5f5;
+  --surface: #ffffff;
+  --surface-elevated: #ececee;
+  --surface-input: #f8f8f9;
+  --surface-hover: #e4e4e7;
+  --border: rgba(0, 0, 0, 0.09);
+  --border-subtle: rgba(0, 0, 0, 0.055);
+  --border-strong: rgba(0, 0, 0, 0.24);
+  --text-primary: #111111;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #111111;
+  --accent-hover: #27272a;
+  --accent-soft: rgba(0, 0, 0, 0.055);
+  --accent-fg: #fafafa;
+  --shadow-panel: 0 1px 0 0 rgba(0, 0, 0, 0.025);
+  --shadow-modal: 0 24px 64px -16px rgba(0, 0, 0, 0.18);
+  --grid-dot: rgba(0, 0, 0, 0.06);
+  --hatch-ink: rgba(0, 0, 0, 0.22);
+  --corner-ink: rgba(0, 0, 0, 0.5);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #090909;
+  --surface: #0f0f10;
+  --surface-elevated: #161618;
+  --surface-input: #0a0a0b;
+  --surface-hover: #1d1d20;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text-primary: #f2f2f2;
+  --text-secondary: #9e9ea4;
+  --text-muted: #6c6c73;
+  --accent: #f2f2f2;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.07);
+  --accent-fg: #090909;
+  --shadow-panel: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+  --shadow-modal: 0 32px 80px -20px rgba(0, 0, 0, 0.92);
+  --grid-dot: rgba(255, 255, 255, 0.055);
+  --hatch-ink: rgba(255, 255, 255, 0.34);
+  --corner-ink: rgba(255, 255, 255, 0.45);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: -1px -1px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  /* Single crisp monochrome focus indicator — never double-stacked with ring utilities */
+  :focus-visible {
+    outline: 1px solid var(--border-strong);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+
+  /* Native <option> readability in dark mode */
+  option {
+    background-color: var(--surface);
+    color: var(--text-primary);
+  }
+
+  /* Eliminate white autofill flash in Chrome dark mode */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-input) inset;
+    -webkit-text-fill-color: var(--text-primary);
+    caret-color: var(--text-primary);
+    transition: background-color 9999s ease-out;
+  }
+
+  /* Clean WebKit search clear button */
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Subtle dark-mode datetime icon */
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--accent);
+  }
+
+  /* Hide clunky native number spinners for clean dark-mode inputs */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-glass {
+  background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+}
+
+/* Signature technical hatch bar (restrained monochrome accent) */
+.hatch-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch-ink) 0px,
+    var(--hatch-ink) 1.5px,
+    transparent 1.5px,
+    transparent 4.5px
+  );
+}
+
+/* Sharp architectural 90° frame with pixel-exact corner brackets (zero radius overlap) */
+.panel-frame {
+  position: relative;
+  border-radius: 0px;
+}
+
+.panel-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 3;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink)),
+    linear-gradient(var(--corner-ink), var(--corner-ink));
+  background-size:
+    10px 1px, 1px 10px,
+    10px 1px, 1px 10px,
+    10px 1px, 1px 10px,
+    10px 1px, 1px 10px;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+}
+
+.kpi-value {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-x,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
