@@ -16,15 +16,19 @@ No telemetry, no external servers, and your files stay directly on your machine.
 
 ### Overview
 
-![yoink dashboard overview](assets/screenshots/overview.png)
+![yoink dashboard overview](assets/screenshots/overview.webp)
+
+### Live segmentation and connection controls
+
+![yoink download detail page showing live 64-connection segment progress map and byte ranges](assets/screenshots/segmentation.webp)
 
 ### Throughput analytics and live stream
 
-![yoink analytics dashboard showing total bytes, peak rate, average completed speed, live stream canvas, and historical throughput chart](assets/screenshots/analytics.png)
+![yoink analytics dashboard showing total bytes, peak rate, average completed speed, live stream canvas, and historical throughput chart](assets/screenshots/analytics.webp)
 
 ### Browser integration settings
 
-![yoink browser integration screen showing interception mode options, native host setup steps, and Chrome MV3 constraints](assets/screenshots/browser-integration.png)
+![yoink browser integration screen showing interception mode options, native host setup steps, and Chrome MV3 constraints](assets/screenshots/browser-integration.webp)
 
 ## What it does
 
